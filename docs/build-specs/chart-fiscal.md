@@ -35,7 +35,7 @@ views `mcp_accounts`, `mcp_posting_rules`, `mcp_fiscal_years`, `mcp_fiscal_perio
 | `agents` | `/settings/agents` | Which agents keep books here (read-only) |
 
 ## The chart
-- `accounts-list`: five groups in type order (Assets, Liabilities, Equity, Income, Expenses), each a stack of `RecordCard`s (`account-card-{id}`):
+- `accounts-list`: five groups in type order (Assets, Liabilities, Equity, Income, Expenses), one list (a table at every width, `accounts-table`; a section per type, a row per account `account-row-{id}` — changed from cards 2026-12-16 at the owner's request):
   code and name, the subtype as a chip, flags as chips (**Bank**, **Control**, **System**), the balance as of `as_of` (today) through
   `gl_account_balance()` in the account's normal sense, formatted by `fmt_money()` in the base currency, a child indented under its parent.
   Archived accounts hidden unless `include_archived`. **Add account** for `settings.manage` (prefilled with the group's type). Empty: never (seeded).
@@ -99,7 +99,7 @@ views `mcp_accounts`, `mcp_posting_rules`, `mcp_fiscal_years`, `mcp_fiscal_perio
 - `html/settings/sites/index.php` · `form.php` · `save.php` · `archive.php`
 - `html/settings/general.php` · `html/settings/numbering.php` · `html/settings/agents.php`
 - `app/features/accounts/queries.php` · `present.php` — `app/features/periods/queries.php` · `present.php` — `app/features/settings/queries.php` (extends Phase 2's) · `present.php`
-- `app/views/accounts/list.php` · `form.php` · `view.php` · `partials/account-card.php` · `activity-table.php` — `app/views/periods/list.php` · `form.php` · `view.php` · `partials/year-card.php` · `period-chip.php` · `checklist.php` —
+- `app/views/accounts/list.php` · `form.php` · `view.php` · `partials/groups.php · partials/account-row.php` · `activity-table.php` — `app/views/periods/list.php` · `form.php` · `view.php` · `partials/year-card.php` · `period-chip.php` · `checklist.php` —
   `app/views/settings/tax-rates.php` · `tax-rate-form.php` · `items.php` · `item-form.php` · `partials/item-card.php` · `posting-rules.php` · `posting-rule-form.php` · `sites.php` · `site-form.php` · `general.php` · `numbering.php` · `agents.php`
 - `app/views/shared/account-select.php` (the ONE account picker: `account_select($name, $selected, $types = [], $flags = [])` over `mcp_accounts`, "code — name", used by every later slice)
 

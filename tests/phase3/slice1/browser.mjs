@@ -143,9 +143,9 @@ const acct1200 = await (async () => { const ctx = await browser.newContext(); co
   }
   await go(page, '/accounts/');
   await page.screenshot({ path: `${SHOTS}/desktop-accounts.png` });
-  await page.click(`#account-card-${acct1200}-open-btn`);
+  await page.click(`#account-row-${acct1200}-open-btn`);
   await page.waitForSelector('#account-view-facts');
-  ok(page.url().startsWith(BASE + `/accounts/${acct1200}`) && (await page.locator('#account-view-back').innerText()).includes('Back to'), 'HTMX: the card opens the account; Back to the chart');
+  ok(page.url().startsWith(BASE + `/accounts/${acct1200}`) && (await page.locator('#account-view-back').innerText()).includes('Back to'), 'HTMX: the row opens the account; Back to the chart');
   await page.screenshot({ path: `${SHOTS}/desktop-account.png` });
   await go(page, '/settings/numbering');
   await page.fill('#numbering-row-transfer-prefix', 'XFR-');
@@ -165,7 +165,7 @@ const acct1200 = await (async () => { const ctx = await browser.newContext(); co
   await page.waitForSelector('#sites-list-cards');
   ok(page.url().includes('/settings/sites/') && page.url().includes('notice=saved') && (await page.locator('#notice-banner').count()) === 1, 'a plain form post lands on the list with the notice');
   await go(page, '/accounts/');
-  ok((await page.locator('[id^="account-card-"]').count()) > 20, 'the chart renders without JavaScript');
+  ok((await page.locator('[id^="account-row-"]').count()) > 20, 'the chart renders without JavaScript');
   await ctx.close();
 }
 await browser.close();

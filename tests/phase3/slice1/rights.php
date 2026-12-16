@@ -37,7 +37,7 @@ ok(!str_contains($body, 'id="period-view-close-btn"') && !str_contains($body, 'i
 $body = page($carl, '/periods/' . $jan)['body'];
 ok(str_contains($body, 'id="period-view-close-btn"'), 'the Controller\'s shows Close');
 $body = page($vera, '/accounts/')['body'];
-ok(!str_contains($body, 'id="accounts-list-add-btn"') && !str_contains($body, '-edit-btn"') && str_contains($body, 'id="account-card-' . account_id('1200') . '"'), 'a Viewer\'s chart has the cards, no Add and no Change');
+ok(!str_contains($body, 'id="accounts-list-add-btn"') && !str_contains($body, '-edit-btn"') && str_contains($body, 'id="account-row-' . account_id('1200') . '"'), 'a Viewer\'s chart has the rows, no Add and no Change');
 $body = page($owner, '/accounts/')['body'];
-ok(str_contains($body, 'id="accounts-list-add-btn"') && str_contains($body, 'id="account-card-' . account_id('1200') . '-edit-btn"'), 'the admin\'s has both');
+ok(str_contains($body, 'id="accounts-list-add-btn"') && str_contains($body, 'id="account-row-' . account_id('1200') . '-edit-btn"'), 'the admin\'s has both');
 finish();

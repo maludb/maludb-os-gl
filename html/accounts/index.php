@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-/** /accounts/ — the chart of accounts as cards grouped by type, balances as of today (screen `accounts-list`; reports.view). Params: type, include_archived, as_of, q. */
+/** /accounts/ — the chart of accounts as one list grouped by type, balances as of today (screen `accounts-list`; reports.view). Params: type, include_archived, as_of, q. */
 require_once dirname(__DIR__, 2) . '/app/bootstrap.php';
 require_once dirname(__DIR__, 2) . '/app/features/accounts/queries.php';
 require_once dirname(__DIR__, 2) . '/app/features/accounts/present.php';

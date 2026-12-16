@@ -266,3 +266,12 @@ html.app-skin-dark #record-picker .record-picker-search { background: #0f172a; }
 .header-apps-menu { min-width: 260px; }
 .header-apps-menu .header-apps-list { max-height: calc(100vh - 260px); overflow-y: auto; }
 .header-apps-menu .dropdown-item.active { background: var(--bs-primary-bg-subtle, rgba(59, 130, 246, .12)); color: inherit; cursor: default; }
+
+/* CHART OF ACCOUNTS (accounts/partials/groups.php): one list at every width. On a phone the cells tighten so code, name and
+   balance fit without sideways scrolling; Change and the per-type Add are desktop columns (the account's page has Change). */
+@media (max-width: 767.98px) {
+    #accounts-table > :not(caption) > * > * { padding: .625rem .5rem; }
+    #accounts-table > :not(caption) > * > :first-child { padding-left: .75rem; }
+    #accounts-table > :not(caption) > * > :last-child { padding-right: .75rem; }
+    #accounts-table .account-row-name { white-space: normal; }
+}
