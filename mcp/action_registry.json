@@ -1,6 +1,6 @@
 {
     "generated_from": "docs/business-os-action-manifest.md",
-    "generated_at": "2026-10-05T12:23:23+00:00",
+    "generated_at": "2026-12-17T16:30:16+00:00",
     "screens": {
         "dashboard": {
             "screen": "dashboard",
@@ -76,6 +76,15 @@
             "url": "/settings/agents",
             "section": "Home, me and the ledger's settings",
             "when": "which agents keep books here, their last dispatch and run (read-only; hiring and grants link to the kernel)",
+            "params": [],
+            "built": true,
+            "stub": false
+        },
+        "applications": {
+            "screen": "applications",
+            "url": "/settings/applications/",
+            "section": "Home, me and the ledger's settings",
+            "when": "which applications of the suite write the books through the application API: each token's application, rights, accountable person and last call; mint one (shown once) and revoke one — a person at the screen, never an action (db/021, `docs/gl-application-api.md`)",
             "params": [],
             "built": true,
             "stub": false

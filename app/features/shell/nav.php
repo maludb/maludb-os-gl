@@ -52,6 +52,7 @@ function nav_groups(): array
             ['audit',       '/audit',             'feather-shield',       'Audit',              'periods.manage|journal.override'],
             ['exports',     '/exports',           'feather-download-cloud','Exports',           'exports.download'],
             ['agents',      '/settings/agents',   'feather-cpu',          'Agents',             'settings.manage'],
+            ['applications','/settings/applications/','feather-link-2',   'Applications',       'settings.manage'],
             ['my-settings', '/settings/',         'feather-settings',     'My settings',        'reports.view'],
         ],
     ];

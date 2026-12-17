@@ -79,6 +79,7 @@ Screens:
 | `general-settings` | `/settings/general` | the business's ledger settings: name and address on the invoice, base currency, fiscal year start, the control accounts, terms, the link's life, reminder days, the AI statement poll, who gets the morning note |
 | `numbering` | `/settings/numbering` | the document prefixes and next numbers |
 | `agents` | `/settings/agents` | which agents keep books here, their last dispatch and run (read-only; hiring and grants link to the kernel) |
+| `applications` | `/settings/applications/` | which applications of the suite write the books through the application API: each token's application, rights, accountable person and last call; mint one (shown once) and revoke one — a person at the screen, never an action (db/021, `docs/gl-application-api.md`) |
 | `audit` | `/audit` | the audit page: reopened periods, posts into reopened periods, reversals and voids, the AI statement check, the control-account tie-out (params: `from`, `to`) |
 | `exports` | `/exports` | every statement and ledger as a file: the general ledger detail, the journal, the chart, the trial balance, the aging, for a period (params: `period`, `format`) |
 
@@ -393,6 +394,8 @@ Actions (base `/settings/recurring/`):
 | `secure-invoice` | `/i/{token}` | a customer's invoice: the document, what was received, what is owed, print; "I paid this on … by …" (`/i/{token}/claim`, CSRF, a rate limit, logged `claim.submit` with `actor_customer_id`, `source = portal`); a dead link shows one page |
 
 ## What is not an action
+
+- **The application API** (`/api/v1/*`, `docs/gl-application-api.md`) and the Applications screen's mint and revoke: another application's token, or the GL admin at the keyboard — never an agent's tool.
 
 Reading a screen (`screen.view`), a statement or report export (a GET with `format=`, logged `export.download`), the worker's
 passes (`worker.pass`: the outbox `notification.send`, the AI statement poll `ai_statement.pull` with `source = cron`, recurring

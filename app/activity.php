@@ -49,9 +49,12 @@ function log_activity(PDO $pdo, string $action, ?string $entityType = null, ?int
     }
 }
 
-/** 'web' for the UI; 'agent' under a run token; 'assistant' under a person's action token; 'cron' under CLI. */
+/** 'web' for the UI; 'application' under an application token; 'agent' under a run token; 'assistant' under a person's action token; 'cron' under CLI. */
 function default_activity_source(): string
 {
+    if (!empty($GLOBALS['__api_app'])) {
+        return 'application';                           // another application of the suite, through its token (db/021)
+    }
     if (is_action_authed()) {
         return current_agent_run_id() !== null ? 'agent' : 'assistant';
     }

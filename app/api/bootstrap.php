@@ -20,9 +20,9 @@ function api_json(array $payload, int $status = 200): never
     json_response($payload, $status);
 }
 
-function api_error(string $code, string $message, int $status): never
+function api_error(string $code, string $message, int $status, array $extra = []): never
 {
-    json_error($code, $message, $status);
+    json_error($code, $message, $status, $extra);
 }
 
 function api_cors(): void
