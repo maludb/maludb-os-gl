@@ -59,8 +59,8 @@ $navlink = function (string $id, string $url, string $icon, string $label) use (
         <div class="navbar-wrapper">
             <div class="m-header">
                 <a href="/" class="b-brand" hx-get="/" hx-target="#page-content" hx-swap="innerHTML" hx-push-url="/">
-                    <img src="/assets/images/logo-full.png" alt="<?= e(app_name()) ?>" class="logo logo-lg" />
-                    <img src="/assets/images/logo-abbr.png" alt="" class="logo logo-sm" />
+                    <img src="https://images.skilliks.ai/MaluApps-GL.png" alt="<?= e(app_name()) ?>" class="logo logo-lg" />
+                    <img src="https://images.skilliks.ai/MaluApps-SM.png" alt="" class="logo logo-sm" />
                 </a>
             </div>
             <div class="navbar-content">
